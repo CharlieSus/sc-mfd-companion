@@ -1,0 +1,5 @@
+# Left out of the downloaded zip: the browser demo and what builds it. They stay in the repository, which is where the demo site is served from.
+/docs export-ignore
+/tools export-ignore
+/src/sim-game.js export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,7 @@
+/* The demo's own row of buttons, above the app. Not part of the app. */
+#demo { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: .4em .7em; flex: none; background: #101418; border-bottom: 2px solid #ffb300; font-size: clamp(11px, .8vw, 15px); letter-spacing: .06em; }
+#demo b { background: #ffb300; color: #000; padding: .15em .5em; }
+#demo span { color: #8c8c8c; margin-right: .6em; }
+#demo button { background: #000; border: 1px solid #5a5a5a; color: #f2f2f2; padding: .3em .7em; letter-spacing: .06em; }
+#demo button:hover { border-color: #f2f2f2; }
+#demo button.on { background: #ffb300; border-color: #ffb300; color: #000; font-weight: 700; }

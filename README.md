@@ -6,6 +6,8 @@ It runs on your PC, reads the game's local telemetry service, and shows it in a 
 
 Unofficial fan project, not affiliated with Cloud Imperium Games.
 
+**[Try the demo in your browser](https://charliesus.github.io/sc-mfd-companion/demo/)**: the real displays with a made-up game. Press keys such as *Fly*, *Quantum*, *Fight* or *Take a hit* and watch the pages change. Nothing to install.
+
 ## Use it with the game
 
 1. Double-click **Start SC MFD Companion.bat**.
