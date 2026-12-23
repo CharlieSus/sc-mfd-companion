@@ -1,0 +1,6 @@
+node_modules/
+# Your own settings (config.json holds the game passphrase) and your logbook
+config.json
+data/
+# Testing tools, not part of the download
+dev/

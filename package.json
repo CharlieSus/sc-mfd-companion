@@ -1,0 +1,16 @@
+{
+  "name": "sc-mfd-companion",
+  "version": "0.1.0",
+  "description": "Multi-function displays for a second monitor, from your own Star Citizen telemetry",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "ws": "^8.23.4"
+  }
+}
