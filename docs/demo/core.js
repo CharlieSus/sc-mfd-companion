@@ -133,6 +133,10 @@ class Recorder {
       const fl = vs.flight || null, ins = fl && fl.instruments, fst = fl && fl.state, set = fl && fl.settings, qt = vs.quantum_travel || null;
       const ann = {};
       if (vs.annunciators) for (const [k, val] of Object.entries(vs.annunciators)) if (!k.startsWith('_')) ann[k] = short(val, 'ANNUNCIATOR_STATE_') || 'nominal';
+      // The game lights its thruster lamp on and off through a quantum jump, with nothing wrong.
+      if (ann.thr && qt && short(qt.state, 'QUANTUM_TRAVEL_STATE_') === 'traveling') ann.thr = 'nominal';
+      // The game keeps a minor weapons warning lit on a healthy ship with every gun ready, so only a major one counts.
+      if (ann.wpn && ann.wpn.startsWith('minor')) ann.wpn = 'nominal';
       snap.veh = {
         name: vs.name || vs.class_name, cls: vs.class_name, maker: vs.manufacturer || '', type: short(vs.type, 'VEHICLE_TYPE_') || 'vehicle', lights: !!vs.lights_enabled,
         doors: vs.doors ? { open: short(vs.doors.open_state, 'DOOR_OPEN_STATE_'), lock: short(vs.doors.lock_state, 'DOOR_LOCK_STATE_') } : null,

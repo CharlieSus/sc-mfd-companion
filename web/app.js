@@ -125,6 +125,8 @@ PAGES.FLT = { name: 'PRIMARY FLIGHT', render(s) {
     ${chip('LIGHTS', V.lights ? 'on' : '')}${doorFlag(V)}${chip('BOOST', i.boost && i.boost.engaged ? 'on' : '')}${s.ff && s.ff.shaker > 0.3 ? chip('STALL', 'warn') : ''}</div>`;
 } };
 
+// Systems you cannot do without: with the ship powered up, their lamp flashes red when they are off, switched off or knocked out.
+const VITAL = ['coolers', 'life_support'];
 const ANN = [['pwr', 'POWER'], ['wpn', 'WEAPON'], ['thr', 'THRUST'], ['shld', 'SHIELD'], ['cool', 'COOLER'], ['qdrv', 'Q-DRIVE'], ['radr', 'RADAR'], ['prox', 'PROX'], ['hit', 'HIT'], ['misl', 'MISSILE']];
 const POWER = [['powerplants', 'PLANT'], ['engines', 'ENGINE'], ['weapons', 'WEAPON'], ['coolers', 'COOLER'], ['life_support', 'LIFE'], ['gravity_generators', 'GRAVITY'], ['sensors', 'SENSOR'], ['shield_generators', 'SH GEN'], ['shield_emitters', 'SH EMIT']];
 const ASSIST = [['coupled', 'COUPLED'], ['cruise_mode', 'CRUISE'], ['speed_limiter', 'LIMITER'], ['g_safe', 'G-SAFE'], ['esp', 'ESP'], ['stability', 'STABILITY'], ['gravity_compensation', 'GRAV CMP'],
@@ -154,7 +156,7 @@ function shieldSvg(V) {
 // ── Ship panels ──
 const lampGrid = (title, cols, html) => `<div><h3>${title}</h3><div class="lamps" style="grid-template-columns:repeat(${cols},1fr);margin-top:.3em">${html}</div></div>`;
 const warnPanel = (V, only) => lampGrid('Warning panel', only ? only.length : 5, V.ann ? ANN.filter(([k]) => !only || only.includes(k)).map(([k, l]) => annLamp(l, V.ann[k])).join('') : '<span class="dim">Not fitted</span>');
-const powerPanel = (V) => lampGrid('Power', 5, V.power ? POWER.map(([k, l]) => lamp(l, V.power[k] ? 'on' : '', V.power[k] ? 'ON' : 'OFF')).join('') : '<span class="dim">Not reported</span>');
+const powerPanel = (V) => lampGrid('Power', 5, V.power ? POWER.map(([k, l]) => lamp(l, V.power[k] ? 'on' : VITAL.includes(k) && V.power.powerplants ? 'crit flash' : '', V.power[k] ? 'ON' : 'OFF')).join('') : '<span class="dim">Not reported</span>');
 const assistPanel = (V) => (V.assists ? lampGrid('Flight assists', 4, ASSIST.map(([k, l]) => lamp(l, V.assists[k], V.assists[k] === 'on' ? 'ACTIVE' : V.assists[k] === 'en' ? 'ARMED' : 'OFF')).join('')) : '');
 const shipHead = (V) => `<div class="row"><div style="min-width:0"><span class="lbl">${esc(V.maker || up(V.type))}</span><div class="mid">${esc(V.name)}</div></div><div class="chips">${chip(up(V.type), 'info')}${V.mm ? chip(up(V.mm.mode), V.mm.spooled ? 'info' : 'warn') : ''}</div></div>`;
 function integrity(V) {
