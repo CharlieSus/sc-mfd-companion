@@ -144,6 +144,10 @@ body.tall #tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: c
 body.tall #tabs button { border-top: 2px solid var(--line); }
 body.tall .screen { font-size: clamp(12px, min(3.2cqh, 2.4cqw), 20px); }
 body.tall .pfd ~ .dials svg { max-height: 5.5em; }
+body.tall #fma { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.tall #fma div { border-bottom: 2px solid var(--line); }
+body.tall #fma div.span2 { grid-column: span 2; }
+body.tall #top { border-bottom: 0; }
 
 /* The demo's own row of buttons, above the app. Not part of the app. */
 #demo { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: .4em .7em; flex: none; background: #101418; border-bottom: 2px solid #ffb300; font-size: clamp(11px, .8vw, 15px); letter-spacing: .06em; }

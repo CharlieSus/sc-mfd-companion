@@ -166,6 +166,8 @@ const wide = 'grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); margin-top:
 // Everything about the vehicle's condition: for flying, driving and riding along.
 PAGES.SYS = { name: 'SHIP SYSTEMS', render(s) {
   const V = s.veh; if (!V) return noShip();
+  // A ground vehicle has no shields to draw and no flight assists: its few readings get the full width instead.
+  if (V.type === 'ground' && !V.shields) return `${shipHead(V)}<div class="stack" style="margin-top:.6em">${integrity(V)}${warnPanel(V)}${powerPanel(V)}</div>`;
   return `${shipHead(V)}<div class="cols grow" style="${wide}">
     <div class="stack"><div class="grow" style="display:flex">${shieldSvg(V)}</div>${integrity(V)}</div>
     <div class="stack">${warnPanel(V)}${powerPanel(V)}${V.type === 'ground' ? '' : assistPanel(V)}</div></div>`;
@@ -390,7 +392,7 @@ const ACTS = {
   // Guns or missile mode: instruments, what is hitting you, weapons, faults. No trip, no job.
   COMBAT: { name: 'COMBAT', grid: '"a b c" "a d c" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b c" 1fr "d d" .9fr / 1fr 1fr', panels: ['FLT', 'DEF', 'WPN', 'STA'] },
   // Driving: speed and heading, the vehicle, the ground you are on, yourself, the job. No altitude, no quantum.
-  GROUND: { name: 'GROUND', grid: '"a b c" "a d e" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b c" 1fr "d e" 1fr / 1fr 1fr', panels: ['DRV', 'SYS', 'LOC', 'VIT', 'CON'] },
+  GROUND: { name: 'GROUND', grid: '"a b c" "a d e" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b c" .65fr "d e" 1fr / 1fr 1fr', panels: ['DRV', 'SYS', 'LOC', 'VIT', 'CON'] },
   // Manning a turret: your weapons, what is hitting the ship, faults, yourself.
   TURRET: { name: 'TURRET', grid: '"a b" "c d" / 1fr 1fr', tall: '"a a" .9fr "b d" 1fr "c c" 1fr / 1fr 1fr', panels: ['WPN', 'DEF', 'STA', 'VIT'] },
   DATA: { name: 'RECORDS', grid: '"a b c" "d d e" / 1.2fr 1fr 1fr', tall: '"a a" 1.2fr "b c" 1fr "d d" .8fr "e e" 1fr / 1fr 1fr', panels: ['TRD', 'LOG', 'SES', 'BOOK', 'PERF'], manual: true },
@@ -479,9 +481,9 @@ function fma(s, status) {
     o += cell(V.assists ? (V.assists.coupled === 'on' ? 'COUPLED' : 'DECOUPLED') : '–', 'IFCS', V.assists && V.assists.coupled !== 'on' ? 'w' : '');
     o += cell(V.landed ? 'LANDED' : V.gear ? 'GEAR ' + (moving ? 'MOVING' : V.gear === 'deployed' ? 'DOWN' : 'UP') : 'UNDERWAY', V.landed ? 'ON THE GROUND' : 'LANDING GEAR', moving ? 'warn' : 'w');
     o += q && q.dest ? cell(q.dest.toUpperCase(), 'QT DESTINATION', 'mag') : cell(q ? up(q.state) : 'NONE', 'QUANTUM DRIVE', 'w');
-    o += cell(V.name.toUpperCase(), (V.maker || here || '').toUpperCase(), 'w');
+    o += cell(V.name.toUpperCase(), (V.maker || here || '').toUpperCase(), 'w span2');
   } else {
-    o += cell((here || 'UNKNOWN').toUpperCase(), (L.path.slice(0, -1).join(' · ') || 'LOCATION').toUpperCase(), 'w');
+    o += cell((here || 'UNKNOWN').toUpperCase(), (L.path.slice(0, -1).join(' · ') || 'LOCATION').toUpperCase(), 'w span2');
     o += cell(L.armistice ? 'ARMISTICE' : 'OPEN', 'ZONE', L.armistice ? '' : 'w');
     o += cell((L.jurisdiction || 'NONE').toUpperCase(), 'JURISDICTION', 'w');
     o += cell('CRIMESTAT ' + A.crime, 'LAW', A.crime ? 'warn' : '');

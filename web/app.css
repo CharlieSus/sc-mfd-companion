@@ -144,3 +144,7 @@ body.tall #tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: c
 body.tall #tabs button { border-top: 2px solid var(--line); }
 body.tall .screen { font-size: clamp(12px, min(3.2cqh, 2.4cqw), 20px); }
 body.tall .pfd ~ .dials svg { max-height: 5.5em; }
+body.tall #fma { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.tall #fma div { border-bottom: 2px solid var(--line); }
+body.tall #fma div.span2 { grid-column: span 2; }
+body.tall #top { border-bottom: 0; }
