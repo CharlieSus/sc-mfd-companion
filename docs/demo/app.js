@@ -384,16 +384,16 @@ function connect() {
 // AUTO follows the game; picking a page by hand keeps it there until AUTO is pressed again.
 const ACTS = {
   // Walking, EVA, downed: your body, the place, the job. Nothing about ships.
-  FOOT: { name: 'ON FOOT', grid: '"a b" "c d" / 1fr 1fr', panels: ['VIT', 'LOC', 'CON', 'LOG'] },
+  FOOT: { name: 'ON FOOT', grid: '"a b" "c d" / 1fr 1fr', tall: '"a a" 1fr "b c" 1fr "d d" 1fr / 1fr 1fr', panels: ['VIT', 'LOC', 'CON', 'LOG'] },
   // Flying from A to B: instruments, the ship's condition, the trip, the job. No weapons.
-  FLIGHT: { name: 'FLIGHT', grid: '"a b b" "a c d" / 1.3fr 1fr 1fr', panels: ['FLT', 'SYS', 'ROUTE', 'CON'] },
+  FLIGHT: { name: 'FLIGHT', grid: '"a b b" "a c d" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b b" 1fr "c d" .8fr / 1fr 1fr', panels: ['FLT', 'SYS', 'ROUTE', 'CON'] },
   // Guns or missile mode: instruments, what is hitting you, weapons, faults. No trip, no job.
-  COMBAT: { name: 'COMBAT', grid: '"a b c" "a d c" / 1.3fr 1fr 1fr', panels: ['FLT', 'DEF', 'WPN', 'STA'] },
+  COMBAT: { name: 'COMBAT', grid: '"a b c" "a d c" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b c" 1fr "d d" .9fr / 1fr 1fr', panels: ['FLT', 'DEF', 'WPN', 'STA'] },
   // Driving: speed and heading, the vehicle, the ground you are on, yourself, the job. No altitude, no quantum.
-  GROUND: { name: 'GROUND', grid: '"a b c" "a d e" / 1.3fr 1fr 1fr', panels: ['DRV', 'SYS', 'LOC', 'VIT', 'CON'] },
+  GROUND: { name: 'GROUND', grid: '"a b c" "a d e" / 1.3fr 1fr 1fr', tall: '"a a" 1.5fr "b c" 1fr "d e" 1fr / 1fr 1fr', panels: ['DRV', 'SYS', 'LOC', 'VIT', 'CON'] },
   // Manning a turret: your weapons, what is hitting the ship, faults, yourself.
-  TURRET: { name: 'TURRET', grid: '"a b" "c d" / 1fr 1fr', panels: ['WPN', 'DEF', 'STA', 'VIT'] },
-  DATA: { name: 'RECORDS', grid: '"a b c" "d d e" / 1.2fr 1fr 1fr', panels: ['TRD', 'LOG', 'SES', 'BOOK', 'PERF'], manual: true },
+  TURRET: { name: 'TURRET', grid: '"a b" "c d" / 1fr 1fr', tall: '"a a" .9fr "b d" 1fr "c c" 1fr / 1fr 1fr', panels: ['WPN', 'DEF', 'STA', 'VIT'] },
+  DATA: { name: 'RECORDS', grid: '"a b c" "d d e" / 1.2fr 1fr 1fr', tall: '"a a" 1.2fr "b c" 1fr "d d" .8fr "e e" 1fr / 1fr 1fr', panels: ['TRD', 'LOG', 'SES', 'BOOK', 'PERF'], manual: true },
   SETUP: { name: 'SETUP', grid: '"a" / 1fr', panels: ['SETUP'], manual: true },
 };
 /** Which activity page fits this moment. */
@@ -416,12 +416,17 @@ function activityOf(s) {
 let view = { auto: true, act: 'FOOT', trd: {} };
 try { const v = JSON.parse(localStorage.getItem('sc-mfd-view')); if (v && ACTS[v.act]) view = { auto: v.auto !== false, act: v.act, trd: v.trd || {} }; } catch { /* default */ }
 const saveView = () => localStorage.setItem('sc-mfd-view', JSON.stringify(view));
+// A screen turned on its side gets its own arrangement: the big instrument across the top, the rest in rows under it.
+const isTall = () => window.innerHeight > window.innerWidth * 1.1;
+let tallNow = isTall();
 let panes = [], shown = null, seen = null, seenSince = 0, actNow = null;
 
 function build() {
   const A = ACTS[view.act], grid = $('#grid');
   shown = view.act;
-  grid.style.gridTemplate = A.grid;
+  tallNow = isTall();
+  grid.style.gridTemplate = (tallNow && A.tall) || A.grid;
+  document.body.classList.toggle('tall', tallNow);
   grid.innerHTML = '';
   panes = A.panels.map((page, k) => {
     const el = document.createElement('section');
@@ -534,6 +539,7 @@ $('#tabs').addEventListener('click', (ev) => {
 $('#full').addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
 setInterval(() => { document.body.classList.toggle('bk'); }, 450);
 setInterval(() => { $('#clock').textContent = clock(Date.now()); for (const p of panes) if (PAGES[p.page].needsLive === false && p.state.hoverT == null) drawPane(p); }, 1000);
+window.addEventListener('resize', () => { if (isTall() !== tallNow) build(); });
 build();
 start();
 })();

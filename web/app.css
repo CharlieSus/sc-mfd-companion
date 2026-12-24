@@ -137,3 +137,10 @@ input[type=text], input[type=password] { background: var(--well); border: 2px so
 .btns { display: flex; flex-wrap: wrap; gap: .5em; }
 p { margin: 0; line-height: 1.4; } p.note { color: var(--dim); font-size: .86em; }
 h3 { margin: 0; font-size: .76em; font-weight: 400; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+
+/* A screen turned on its side: bigger keys and status text, page keys in two rows. */
+body.tall #top, body.tall #cas { font-size: clamp(12px, 1.5vw, 22px); }
+body.tall #tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: clamp(12px, 1.7vw, 22px); }
+body.tall #tabs button { border-top: 2px solid var(--line); }
+body.tall .screen { font-size: clamp(12px, min(3.2cqh, 2.4cqw), 20px); }
+body.tall .pfd ~ .dials svg { max-height: 5.5em; }

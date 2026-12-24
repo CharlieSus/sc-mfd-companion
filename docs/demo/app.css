@@ -138,6 +138,13 @@ input[type=text], input[type=password] { background: var(--well); border: 2px so
 p { margin: 0; line-height: 1.4; } p.note { color: var(--dim); font-size: .86em; }
 h3 { margin: 0; font-size: .76em; font-weight: 400; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
 
+/* A screen turned on its side: bigger keys and status text, page keys in two rows. */
+body.tall #top, body.tall #cas { font-size: clamp(12px, 1.5vw, 22px); }
+body.tall #tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: clamp(12px, 1.7vw, 22px); }
+body.tall #tabs button { border-top: 2px solid var(--line); }
+body.tall .screen { font-size: clamp(12px, min(3.2cqh, 2.4cqw), 20px); }
+body.tall .pfd ~ .dials svg { max-height: 5.5em; }
+
 /* The demo's own row of buttons, above the app. Not part of the app. */
 #demo { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; padding: .4em .7em; flex: none; background: #101418; border-bottom: 2px solid #ffb300; font-size: clamp(11px, .8vw, 15px); letter-spacing: .06em; }
 #demo b { background: #ffb300; color: #000; padding: .15em .5em; }
