@@ -92,6 +92,7 @@ class Recorder {
         if (kind === 'downed') { S.downs++; this.down = true; this.note('death', 'Downed'); }
         if (kind === 'respawn') { this.down = false; this.note('life', 'Respawned'); }
         if (kind === 'spawn') { this.down = false; this.note('life', 'Spawned into the world'); }
+        if (kind === 'enter_seat' && this.down) { this.down = false; this.note('life', 'Back on your feet'); }
       }
     }
 
@@ -106,6 +107,13 @@ class Recorder {
     const tracked = has(st, 'tracked_contract') || st.tracked_contract ? st.tracked_contract : null;
     if (tracked && tracked.details && tracked.details.title) this.contract = tracked.details;
     const c = tracked ? this.contract : null;
+    // Being revived sends no event: health climbing back from its lowest point is the sign.
+    const hp = v.health ? v.health.current : null;
+    if (this.down && hp != null) {
+      this.downMin = this.downMin == null ? hp : Math.min(this.downMin, hp);
+      if (hp > this.downMin + 1) { this.down = false; this.note('life', 'Revived'); }
+    }
+    if (!this.down) this.downMin = null;
     snap.actor = {
       name: st.player_name || '', down: this.down,
       health: gauge(v.health), oxygen: gauge(v.oxygen), hunger: gauge(v.hunger), thirst: gauge(v.thirst),
